@@ -11,7 +11,7 @@
 需要 Node.js 22 或更新的兼容版本。
 
 ```sh
-npm ci
+npm install
 cp .env.example .env.local
 npm run dev
 ```

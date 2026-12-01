@@ -55,7 +55,7 @@ export async function POST(request: Request) {
       let sources: Source[] = [];
       const send = (value: unknown) => { try { controller.enqueue(encoder.encode(`${JSON.stringify(value)}\n`)); } catch { /* reader left */ } };
       try {
-        const signal = AbortSignal.any([request.signal, AbortSignal.timeout(60_000)]);
+        const signal = AbortSignal.any([request.signal, AbortSignal.timeout(90_000)]);
         const client = new ZhihuClient(process.env.ZHIHU_ACCESS_SECRET!, signal);
         const progress = (stage: string, message: string) => send({ type: "progress", stage, message });
         const collected = await collectSources(client, input, progress);

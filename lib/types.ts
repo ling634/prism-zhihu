@@ -30,6 +30,7 @@ export const campSchema = z.object({
   representativeIds: z.array(z.string()).max(2)
 });
 export const synthesisSchema = z.object({
+  unassignedIds: z.array(z.string()).default([]),
   overview: z.string().max(280),
   camps: z.array(campSchema).max(4),
   consensus: z.array(statementSchema).max(3),

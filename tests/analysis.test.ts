@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { normalizeInput, parseAnswerUrl } from "../lib/input";
-import { dedupeSources, validateExtractions, validateSynthesis } from "../lib/analysis/pipeline";
+import { analyzeSources, dedupeSources, validateExtractions, validateSynthesis, reconcileSynthesis } from "../lib/analysis/pipeline";
+import type { ZhihuClient } from "../lib/zhihu/client";
 import { metrics } from "../lib/metrics";
 import { beijingDay } from "../lib/storage/redis";
 import type { Source, Extraction, AnalyzedSource, Camp } from "../lib/types";
@@ -21,6 +22,15 @@ describe("input and source boundaries", () => {
   });
 });
 describe("grounding validation", () => {
+  it("restores selected quote options and short transport IDs to original sources", async () => {
+    const responses = [JSON.stringify({ items: [{ ...x, id: "s1", quote: "q1" }, { ...y, id: "s2", quote: "q1" }] }),
+      JSON.stringify({ overview: "分歧在条件", camps, consensus: [], disagreements: [], nextQuestions: [], hasOpposition: false }).replaceAll(a.id, "s1").replaceAll(b.id, "s2")];
+    const client = { model: async (prompt: string) => { expect(prompt).not.toContain(a.id); return responses.shift()!; } } as unknown as ZhihuClient;
+    const map = await analyzeSources(client, "应该选择间隔年吗？", [a, b], []);
+    expect(map.sources[0].id).toBe(a.id);
+    expect(map.sources[0].quote).toBe(a.summary);
+    expect(map.camps[0].sourceIds).toEqual([a.id]);
+  });
   it("accepts literal source quotes", () => expect(validateExtractions({ items: [x, y] }, [a, b])).toHaveLength(2));
   it("preserves useful evidence whose stance is unclear", () => expect(validateExtractions({ items: [{ ...x, stance: "unclear" }] }, [a])[0].quality).toBe("substantive"));
   it("rejects paraphrases presented as quotes", () => expect(() => validateExtractions({ items: [{ ...x, quote: "休学一定是坏的" }] }, [a])).toThrow());
@@ -34,6 +44,11 @@ describe("grounding validation", () => {
   it("rejects a consensus supported by only one camp", () => expect(() => validateSynthesis({ ...synthesis, consensus: [{ text: "共识", sourceIds: [a.id] }] }, [a, b], [x, y])).toThrow());
   it("rejects a representative outside its camp", () => expect(() => validateSynthesis({ ...synthesis, camps: [{ ...camps[0], representativeIds: [b.id] }, camps[1]] }, [a, b], [x, y])).toThrow());
   it("rejects omission of a usable minority answer", () => expect(() => validateSynthesis({ ...synthesis, camps: [camps[0]], consensus: [] }, [a, b], [x, y])).toThrow());
+  it("keeps missing minority assignments explicit instead of hiding them or guessing a camp", () => {
+    const result = reconcileSynthesis({ ...synthesis, camps: [camps[0]], consensus: [] }, [a, b], [x, y]);
+    expect(result.unassignedIds).toEqual([b.id]);
+    expect(result.camps[0].sourceIds).toEqual([a.id]);
+  });
 });
 describe("honest sample metrics", () => {
   const source = { ...a, ...x } as AnalyzedSource;

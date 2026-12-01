@@ -22,7 +22,7 @@ export class ZhihuClient {
     } catch {
       throw new AppError("UPSTREAM_TIMEOUT", "知乎服务暂时没有响应，请稍后再试；演示快照可以继续阅读。", 504);
     }
-    if (!response.ok) throw new AppError("UPSTREAM_HTTP", "知乎服务暂时不可用，请稍后重试。", 502);
+    if (!response.ok) throw new AppError(`UPSTREAM_HTTP_${response.status}`, "知乎服务暂时不可用，请稍后重试。", 502);
     let data: RecordValue;
     try { data = await response.json(); } catch (error) {
       if (signals.some(signal => signal.aborted) || error instanceof Error && error.name === "AbortError") throw new AppError("UPSTREAM_TIMEOUT", "分析等待超时，请稍后重试；已有快照仍可阅读。", 504);
