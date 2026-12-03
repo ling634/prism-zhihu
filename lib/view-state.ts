@@ -49,3 +49,12 @@ export function percentageShares(counts: number[]) {
   for (let i = 0, n = 100 - shares.reduce((a, b) => a + b, 0); i < n; i++) shares[order[i].i]++;
   return shares;
 }
+// The cross-axis only separates camps. Even four camps with the same stance
+// must have distinct, non-overlapping discs; area remains proportional to share.
+export function spectrumGeometry(index: number, count: number, position: number, share: number, mobile: boolean) {
+  const mobileX = count <= 1 ? 170 : count === 2 ? 105 + index * 130 : count === 3 ? 85 + index * 85 : 80 + index * 60;
+  const scale = mobile ? count >= 4 ? 42 : count === 3 ? 58 : 70 : 90;
+  return { x: mobile ? mobileX : 145 + (position + 1) * 205,
+    y: mobile ? 100 + (position + 1) * 225 : 112 + index * 130,
+    radius: Math.sqrt(share) * scale };
+}

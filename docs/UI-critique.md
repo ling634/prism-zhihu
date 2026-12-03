@@ -17,4 +17,4 @@
 
 同题工作区已分为光谱与探索两种视图；图以节点面积、立场区域、共识连线和可读图例替代原四卡网格。首页换为冷白墨蓝、无衬线与真实棱镜照片；移除自动兴趣弹窗、重复英文眉题与宣言。手机筛选默认折叠，光谱首帧使用竖版，不等待客户端断点切换。原始照片经SHA-1验证，保留署名与许可。
 
-37项单元测试与本地生产模式18项桌面/390px流程通过。截图：本地 artifacts/final-spectrum-home-{desktop,mobile}.png、final-spectrum-map-{desktop,mobile}.png。未将真实手机与微信网络计作通过；线上复查结果见测试记录。
+38项单元测试与本地生产模式18项桌面/390px流程通过。截图：本地 artifacts/final-spectrum-home-{desktop,mobile}.png、final-spectrum-map-{desktop,mobile}.png。未将真实手机与微信网络计作通过；线上复查结果见测试记录。

@@ -1,4 +1,4 @@
-const CACHE = "prism-offline-spectrum-v2";
+const CACHE = "prism-offline-spectrum-v3";
 const DEMOS = ["gap-year", "ai-programmers", "running-knees"];
 const PAGES = ["/", ...DEMOS.map(id => `/map/${id}`)];
 self.addEventListener("install", event => {

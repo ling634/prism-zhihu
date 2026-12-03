@@ -2,7 +2,7 @@
 
 import type { KeyboardEvent } from "react";
 import type { Camp, PrismMap } from "@/lib/types";
-import { percentageShares, type sampleView } from "@/lib/view-state";
+import { percentageShares, spectrumGeometry, type sampleView } from "@/lib/view-state";
 
 type Sample = ReturnType<typeof sampleView>;
 export function Spectrum({ map, sample, focus, onSelect, onConsensus }: {
@@ -16,9 +16,7 @@ export function Spectrum({ map, sample, focus, onSelect, onConsensus }: {
     const position = sources.length ? (support - oppose) / sources.length : 0;
     // Positions are a semantic barycentre, never embeddings or measured distance.
     return { camp, sources, support, oppose, conditional: sources.length - support - oppose,
-      x: mobile ? 102 + (i % 2) * 122 : 145 + (position + 1) * 205,
-      y: mobile ? 100 + (position + 1) * 225 : 112 + i * 94,
-      radius: Math.sqrt(sources.length / Math.max(1, sample.stats.counted)) * (mobile ? 70 : 90),
+      ...spectrumGeometry(i, sample.active.length, position, sources.length / Math.max(1, sample.stats.counted), mobile),
       color: map.camps.indexOf(camp) % 4, share: shares[map.camps.indexOf(camp)] };
   });
   }
@@ -28,22 +26,23 @@ export function Spectrum({ map, sample, focus, onSelect, onConsensus }: {
   const points = pointsFor(false);
   function drawing(mobile: boolean) {
     const points = pointsFor(mobile);
+    const chartHeight = mobile ? 650 : 140 + Math.max(1, points.length) * 130;
   const connections = sample.consensus.flatMap((item, index) => {
     const members = points.filter(p => item.sourceIds.some(id => p.camp.sourceIds.includes(id)));
     return members.slice(1).map(point => ({ a: members[0], b: point, index }));
   });
-    return <svg className={`spectrum ${mobile ? "spectrum-mobile" : "spectrum-desktop"}`} viewBox={mobile ? "0 0 340 650" : "0 0 700 500"} role="group" aria-label="阵营语义位置与共识连线">
+    return <svg className={`spectrum ${mobile ? "spectrum-mobile" : "spectrum-desktop"}`} viewBox={mobile ? "0 0 340 650" : `0 0 700 ${chartHeight}`} role="group" aria-label="阵营语义位置与共识连线">
       <defs><linearGradient id={`spectrum-axis-${mobile ? "mobile" : "desktop"}`} gradientUnits="userSpaceOnUse" x1={mobile ? 30 : 145} y1={mobile ? 100 : 45} x2={mobile ? 30 : 555} y2={mobile ? 550 : 45}><stop stopColor="#3568db"/><stop offset=".5" stopColor="#878ba3"/><stop offset="1" stopColor="#ba562e"/></linearGradient></defs>
       {mobile ? <><path className="axis-line" stroke={`url(#spectrum-axis-${mobile ? "mobile" : "desktop"})`} d="M30 100V550"/><text className="axis-label" x="16" y="70">倾向反对</text><text className="axis-label" x="16" y="325" transform="rotate(-90 16 325)">有条件成立</text><text className="axis-label" x="16" y="591">倾向支持</text></> : <>
-        <path className="axis-line" stroke={`url(#spectrum-axis-${mobile ? "mobile" : "desktop"})`} d="M145 45H555"/><path className="guide" d="M145 65V450M350 65V450M555 65V450"/>
+        <path className="axis-line" stroke={`url(#spectrum-axis-${mobile ? "mobile" : "desktop"})`} d="M145 45H555"/><path className="guide" d={`M145 65V${chartHeight-30}M350 65V${chartHeight-30}M555 65V${chartHeight-30}`}/>
         <text className="axis-label" x="145" y="25" textAnchor="middle">倾向反对</text><text className="axis-label" x="350" y="25" textAnchor="middle">有条件成立</text><text className="axis-label" x="555" y="25" textAnchor="middle">倾向支持</text>
       </>}
       {connections.map(({ a, b, index }, i) => <path key={`${index}-${i}`} className="consensus-edge" d={`M${a.x} ${a.y} Q${mobile ? 292 : 665} ${(a.y + b.y) / 2} ${b.x} ${b.y}`} fill="none" role="button" tabIndex={0} aria-label={`查看共识：${sample.consensus[index].text}`} onClick={() => onConsensus(index)} onKeyDown={e => activate(e, () => onConsensus(index))}><title>{sample.consensus[index].text}</title></path>)}
       {points.map(p => <g key={p.camp.id} className={`spectrum-node color-${p.color} ${focus !== "all" && focus !== p.camp.id ? "unfocused" : ""} ${focus === p.camp.id ? "selected" : ""}`} role="button" tabIndex={0} aria-label={`${p.camp.label}，${p.sources.length}/${sample.stats.counted} 条，${p.share}%`} aria-pressed={focus === p.camp.id} onClick={() => onSelect(p.camp)} onKeyDown={e => activate(e, () => onSelect(p.camp))}>
         <circle className="node-hit" cx={p.x} cy={p.y} r={Math.max(30, p.radius + 8)}/><circle className="node-halo" cx={p.x} cy={p.y} r={p.radius + 7}/><circle className="node-disc" cx={p.x} cy={p.y} r={p.radius}/>
-        <text className="node-value" x={p.x} y={p.y + 6} textAnchor="middle">{p.share}%</text>
+        <text className={`node-value ${p.radius<16?"small-node":""}`} x={p.x} y={p.radius<16?p.y-p.radius-9:p.y+6} textAnchor="middle">{p.share}%</text>
         <text className="node-index" x={mobile ? p.x : 30} y={mobile ? p.y + p.radius + 27 : p.y - 5} textAnchor={mobile ? "middle" : "start"}>{String(p.color + 1).padStart(2, "0")} · {p.sources.length}/{sample.stats.counted}</text>
-        {!mobile && <text className="node-name" x={p.x} y={p.y + p.radius + 23} textAnchor="middle">{p.camp.label}</text>}
+        {!mobile && <text className="node-name" x={p.x} y={p.y + p.radius + 23} textAnchor="middle"><tspan x={p.x}>{p.camp.label.slice(0,14)}</tspan>{p.camp.label.length>14&&<tspan x={p.x} dy="16">{p.camp.label.slice(14)}</tspan>}</text>}
       </g>)}
     </svg>;
   }

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { mapSchema, type Source, type AnalyzedSource } from "../lib/types";
-import { DEFAULT_VIEW, percentageShares, readView, sampleView, viewQuery } from "../lib/view-state";
+import { DEFAULT_VIEW, percentageShares, readView, sampleView, spectrumGeometry, viewQuery } from "../lib/view-state";
 import { diverseSample, rankSources, representatives } from "../lib/ranking";
 
 const demos = [
@@ -32,6 +32,13 @@ describe("shared sample universe", () => {
   });
 });
 describe("shareable view state", () => {
+  it("separates up to four co-located camps while preserving area ratios", () => {
+    for(const mobile of [true,false])for(const n of [1,2,3,4]){
+      const points=Array.from({length:n},(_,i)=>spectrumGeometry(i,n,0,1/n,mobile));
+      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)expect(Math.hypot(points[i].x-points[j].x,points[i].y-points[j].y)).toBeGreaterThanOrEqual(points[i].radius+points[j].radius);
+    }
+    const small=spectrumGeometry(0,4,0,.1,true),large=spectrumGeometry(1,4,0,.4,true);expect(large.radius**2/small.radius**2).toBeCloseTo(4);
+  });
   it("round trips all controls without changing the question route", () => {
     const state={...DEFAULT_VIEW,view:"explore" as const,camp:"c2",expanded:"c2",clean:false,evidenceOnly:true,evidence:"research",time:"unknown" as const};
     expect(readView(viewQuery(state),["c1","c2"])).toEqual(state);
