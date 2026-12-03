@@ -42,7 +42,7 @@ export function Spectrum({ map, sample, focus, onSelect, onConsensus }: {
         <circle className="node-hit" cx={p.x} cy={p.y} r={Math.max(30, p.radius + 8)}/><circle className="node-halo" cx={p.x} cy={p.y} r={p.radius + 7}/><circle className="node-disc" cx={p.x} cy={p.y} r={p.radius}/>
         <text className={`node-value ${p.radius<16?"small-node":""}`} x={p.x} y={p.radius<16?p.y-p.radius-9:p.y+6} textAnchor="middle">{p.share}%</text>
         <text className="node-index" x={mobile ? p.x : 30} y={mobile ? p.y + p.radius + 27 : p.y - 5} textAnchor={mobile ? "middle" : "start"}>{String(p.color + 1).padStart(2, "0")} · {p.sources.length}/{sample.stats.counted}</text>
-        {!mobile && <text className="node-name" x={p.x} y={p.y + p.radius + 23} textAnchor="middle"><tspan x={p.x}>{p.camp.label.slice(0,14)}</tspan>{p.camp.label.length>14&&<tspan x={p.x} dy="16">{p.camp.label.slice(14)}</tspan>}</text>}
+        {!mobile && <text className="node-name" x={p.x>350?p.x-p.radius-15:p.x+p.radius+15} y={p.y-4} textAnchor={p.x>350?"end":"start"}><tspan x={p.x>350?p.x-p.radius-15:p.x+p.radius+15}>{p.camp.label.slice(0,14)}</tspan>{p.camp.label.length>14&&<tspan x={p.x>350?p.x-p.radius-15:p.x+p.radius+15} dy="16">{p.camp.label.slice(14)}</tspan>}</text>}
       </g>)}
     </svg>;
   }
