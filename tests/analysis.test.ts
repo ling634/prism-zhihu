@@ -18,7 +18,7 @@ describe("input and source boundaries", () => {
   it("does not lose precision on a large URL answer ID", () => expect(parseAnswerUrl("https://www.zhihu.com/question/2103808812603930368/answer/2103896217524639695")?.id).toBe("answer:2103896217524639695"));
   it("dedupes by actual URL-derived identity while retaining known metadata", () => {
     const result = dedupeSources([{ ...a, author: "公开作者", votes: 0, summary: a.summary + "还有一些补充。", via: "search" }, a]);
-    expect(result).toHaveLength(1); expect(result[0].author).toBe("公开作者"); expect(result[0].votes).toBe(0); expect(result[0].summary).toContain("补充");
+    expect(result).toHaveLength(1); expect(result[0].author).toBe("公开作者"); expect(result[0].votes).toBe(0); expect(result[0].summary).toContain("补充"); expect(result[0].retrievalScore).toBeUndefined();
   });
 });
 describe("grounding validation", () => {

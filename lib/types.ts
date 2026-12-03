@@ -12,6 +12,9 @@ export const sourceSchema = z.object({
   author: z.string().optional(),
   votes: z.number().int().nonnegative().optional(),
   editedAt: z.number().int().positive().optional(),
+  avatarUrl: z.string().url().optional(),
+  retrievalScore: z.number().nonnegative().optional(),
+  queryAngles: z.array(z.string()).optional(),
   via: z.enum(["search", "answers"])
 });
 export const extractionSchema = z.object({

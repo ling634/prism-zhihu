@@ -1,10 +1,10 @@
-const CACHE = "prism-offline-16e9e3d6aad1";
+const CACHE = "prism-offline-spectrum-v2";
 const DEMOS = ["gap-year", "ai-programmers", "running-knees"];
 const PAGES = ["/", ...DEMOS.map(id => `/map/${id}`)];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(["/offline.html", "/icon.svg", ...DEMOS.map(id => `/api/maps/${id}`)]);
+    await cache.addAll(["/offline.html", "/icon.svg", "/prism-light.jpg", ...DEMOS.map(id => `/api/maps/${id}`)]);
     for (const page of PAGES) {
       try {
         const response = await fetch(page, { cache: "reload" });
@@ -34,7 +34,7 @@ self.addEventListener("fetch", event => {
       try { const response = await fetch(request); if (response.ok && PAGES.includes(url.pathname)) await cache.put(url.pathname, response.clone()); return response; }
       catch { return await cache.match(url.pathname) || await cache.match("/offline.html"); }
     })());
-  } else if (url.pathname.startsWith("/_next/static/") || DEMOS.some(id => url.pathname === `/api/maps/${id}`) || url.pathname === "/icon.svg") {
+  } else if (url.pathname.startsWith("/_next/static/") || DEMOS.some(id => url.pathname === `/api/maps/${id}`) || url.pathname === "/icon.svg" || url.pathname === "/prism-light.jpg") {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
       const cached = await cache.match(request);

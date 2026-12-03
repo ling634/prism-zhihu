@@ -1,1 +1,1 @@
-{"name":"棱镜 Prism","short_name":"棱镜","description":"先看清分歧，再做判断。","lang":"zh-CN","start_url":"/","display":"standalone","background_color":"#F5F2EB","theme_color":"#F5F2EB","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"棱镜 Prism","short_name":"棱镜","description":"一个问题的不同切面","lang":"zh-CN","start_url":"/","display":"standalone","background_color":"#f7f9fc","theme_color":"#f7f9fc","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}

@@ -39,12 +39,14 @@ export class ZhihuClient {
   async search(query: string): Promise<Source[]> {
     const envelope = await this.fetchJson(`/api/v1/content/zhihu_search?${new URLSearchParams({ Query: query, Count: "10" })}`) as Envelope;
     const items = Array.isArray(envelope.Data?.Items) ? envelope.Data.Items as RecordValue[] : [];
-    return items.flatMap(item => {
+    return items.flatMap((item, index) => {
       if (String(item.ContentType).toLowerCase() !== "answer" || typeof item.Url !== "string" || typeof item.ContentText !== "string" || !item.ContentText.trim()) return [];
       const parsed = parseAnswerUrl(item.Url);
       if (!parsed) return [];
       return [{ ...parsed, url: item.Url, questionTitle: String(item.Title || "相关知乎问题").replace(/\s*[-–]\s*知乎\s*$/, ""),
         summary: item.ContentText.trim().slice(0, 1200), via: "search" as const,
+        retrievalScore: 1 / (61 + index), queryAngles: [query],
+        ...(typeof item.AuthorAvatar === "string" && /^https:\/\/(?:[\w-]+\.)*zhimg\.com\//.test(item.AuthorAvatar) ? { avatarUrl: item.AuthorAvatar } : {}),
         ...(typeof item.AuthorName === "string" && item.AuthorName ? { author: item.AuthorName } : {}),
         ...(typeof item.VoteUpCount === "number" && item.VoteUpCount >= 0 ? { votes: Math.floor(item.VoteUpCount) } : {}),
         ...(typeof item.EditTime === "number" && item.EditTime > 0 ? { editedAt: Math.floor(item.EditTime) } : {}) }];

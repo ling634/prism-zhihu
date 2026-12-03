@@ -6,6 +6,7 @@ import { readMap, releaseAnalysis, requireRedis, reserveAnalysis, writeMap } fro
 import { ZhihuClient } from "@/lib/zhihu/client";
 import { analyzeSources, collectSources } from "@/lib/analysis/pipeline";
 import type { Source } from "@/lib/types";
+import { diverseSample } from "@/lib/ranking";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -13,7 +14,11 @@ export async function POST(request: Request) {
   let input: string;
   try {
     const origin = request.headers.get("origin");
-    if (origin && origin !== new URL(request.url).origin) throw new AppError("INVALID_ORIGIN", "请从棱镜页面发起分析。", 403);
+    const requestUrl = new URL(request.url);
+    const publicHost = request.headers.get("host");
+    // Next may normalize the internal URL to localhost in development. The Host
+    // header is the actual browser destination; arbitrary forwarded hosts are not trusted.
+    if (origin && origin !== requestUrl.origin && (!publicHost || origin !== `${requestUrl.protocol}//${publicHost}`)) throw new AppError("INVALID_ORIGIN", "请从棱镜页面发起分析。", 403);
     const text = await request.text();
     if (text.length > 2048) throw new AppError("TOO_LONG", "输入过长，请精简问题。");
     let body: { question?: unknown };
@@ -60,7 +65,7 @@ export async function POST(request: Request) {
         const progress = (stage: string, message: string) => send({ type: "progress", stage, message });
         const collected = await collectSources(client, input, progress);
         // The live path is time-bounded; snapshots can use a larger precomputed sample.
-        sources = collected.sources.slice(0, 18);
+        sources = diverseSample(collected.sources, 18);
         const map = await analyzeSources(client, input, sources, collected.queries, progress);
         await writeMap(redis, id, map);
         send({ type: "result", map, mode: "live" });

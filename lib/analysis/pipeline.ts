@@ -3,6 +3,7 @@ import { cacheId, AppError, normalizeInput } from "../input";
 import { DEMOS, matchDemo } from "../demo";
 import { extractionSchema, synthesisSchema, mapSchema, type Source, type Extraction, type PrismMap, type Synthesis } from "../types";
 import { ZhihuClient } from "../zhihu/client";
+import { diverseSample, representatives } from "../ranking";
 
 export const PROMPT_VERSION = "prism-2026-12-01-v1";
 type Progress = (stage: string, message: string) => void;
@@ -13,7 +14,10 @@ export function dedupeSources(sources: Source[]): Source[] {
     const old = result.get(source.id);
     if (!old) result.set(source.id, source);
     else result.set(source.id, { ...old, ...source, summary: old.summary.length >= source.summary.length ? old.summary : source.summary,
-      author: old.author ?? source.author, votes: old.votes ?? source.votes, editedAt: old.editedAt ?? source.editedAt });
+      author: old.author ?? source.author, votes: old.votes ?? source.votes, editedAt: old.editedAt ?? source.editedAt,
+      avatarUrl: old.avatarUrl ?? source.avatarUrl,
+      retrievalScore: old.retrievalScore !== undefined || source.retrievalScore !== undefined ? (old.retrievalScore ?? 0) + (source.retrievalScore ?? 0) : undefined,
+      queryAngles: [...new Set([...(old.queryAngles ?? []), ...(source.queryAngles ?? [])])] });
   }
   return [...result.values()];
 }
@@ -99,9 +103,13 @@ export async function collectSources(client: ZhihuClient, input: string, onProgr
   const demo = matchDemo(input);
   if (input.startsWith("https://")) {
     const result = await client.answers(input, "来自指定知乎问题");
-    return { sources: result.sources, queries: [input] };
+    let sources = result.sources;
+    if (result.nextOffset !== undefined) {
+      try { sources = dedupeSources([...sources, ...(await client.answers(input, "来自指定知乎问题", result.nextOffset)).sources]); } catch { /* first page remains usable */ }
+    }
+    return { sources: diverseSample(sources, 40), queries: [input] };
   }
-  const queries = [...(suppliedQueries ?? demo?.queries ?? [input, `${input} 不同观点 经验`, `${input} 反对 条件`])].slice(0, 3);
+  const queries = [...new Set(suppliedQueries ?? (demo ? [...demo.queries, `${input} 研究 反例`] : [input, `${input} 支持 反对`, `${input} 经历 适用条件`, `${input} 研究 数据 反例`]))].slice(0, 4);
   onProgress("search", "正在检索相关公开回答");
   const searchResults: Source[] = [];
   for (let i = 0; i < queries.length; i += 2) {
@@ -116,12 +124,8 @@ export async function collectSources(client: ZhihuClient, input: string, onProgr
   onProgress("sources", "正在读取问题下的官方回答摘要");
   const extra = await Promise.allSettled(questions.map(([url, q]) => client.answers(url, q.title)));
   const expanded = extra.flatMap(r => r.status === "fulfilled" ? r.value.sources : []);
-  // Round-robin the groups to avoid letting the first question consume the entire sample.
   const merged = dedupeSources([...unique, ...expanded]);
-  const groups = [...new Set(merged.map(s => s.questionUrl))].map(q => merged.filter(s => s.questionUrl === q));
-  const balanced: Source[] = [];
-  for (let row = 0; balanced.length < 40 && groups.some(g => row < g.length); row++) for (const group of groups) if (group[row] && balanced.length < 40) balanced.push(group[row]);
-  return { sources: balanced, queries };
+  return { sources: diverseSample(merged, 40), queries };
 }
 
 export async function analyzeSources(client: ZhihuClient, question: string, sources: Source[], queries: string[], onProgress: Progress = () => {}, checkpoint?: (items: Extraction[]) => Promise<void>): Promise<PrismMap> {
@@ -200,6 +204,8 @@ export async function analyzeSources(client: ZhihuClient, question: string, sour
     samplingNote: "基于知乎官方接口返回的相关回答摘要抽样分析；包含相近问题，非随机样本，不代表全站意见或回答全文。",
     model: "zhida-fast-1p5", promptVersion: PROMPT_VERSION
   });
+  // Rank only inside each existing camp; popularity never changes membership.
+  map.camps = map.camps.map(camp => ({ ...camp, representativeIds: representatives(map.sources.filter(s => camp.sourceIds.includes(s.id))).map(s => s.id) }));
   onProgress("done", "观点地图已通过来源与结构校验");
   return map;
 }
