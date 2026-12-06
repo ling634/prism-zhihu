@@ -1,6 +1,23 @@
 import { Redis } from "@upstash/redis";
 import { AppError } from "../input";
-import { mapSchema, type PrismMap } from "../types";
+import { z } from "zod";
+import { extractionSchema, sourceSchema, mapSchema, type PrismMap } from "../types";
+import { prepareMap, canReuseExtraction } from "../grouping";
+
+const draftSchema = z.object({ version: z.string(), question: z.string(), questionUrl: z.string().optional(),
+  sources: z.array(sourceSchema).max(18), queries: z.array(z.string()), items: z.array(extractionSchema) });
+export type AnalysisDraft = z.infer<typeof draftSchema>;
+export function draftFromMap(map: PrismMap, version: string): AnalysisDraft {
+  return draftSchema.parse({version,question:map.question,questionUrl:map.questionUrl,sources:map.sources,queries:map.queries,
+    items:map.sources.filter(source=>source.quality!=="unreviewed" && canReuseExtraction(map.question,source)).map(source=>extractionSchema.parse(source))});
+}
+export async function readDraft(client: Redis, id: string, version: string): Promise<AnalysisDraft | null> {
+  const result = draftSchema.safeParse(await client.get(`prism:draft:${id}`));
+  return result.success && result.data.version === version ? result.data : null;
+}
+export async function writeDraft(client: Redis, id: string, draft: AnalysisDraft) {
+  await client.set(`prism:draft:${id}`, draftSchema.parse(draft), { ex: 1800 });
+}
 
 export function redisClient(): Redis | null {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
@@ -19,7 +36,7 @@ local daily = tonumber(redis.call('GET', KEYS[1]) or '0')
 local ip = tonumber(redis.call('GET', KEYS[2]) or '0')
 if daily >= tonumber(ARGV[1]) then return 3 end
 if ip >= 3 then return 4 end
-redis.call('SET', KEYS[3], ARGV[2], 'EX', 115)
+redis.call('SET', KEYS[3], ARGV[2], 'EX', 125)
 redis.call('INCR', KEYS[1]); redis.call('EXPIRE', KEYS[1], 100000)
 redis.call('INCR', KEYS[2]); redis.call('EXPIRE', KEYS[2], 660)
 return 1`;
@@ -41,7 +58,7 @@ export async function releaseAnalysis(client: Redis, id: string, token: string) 
 export async function readMap(client: Redis, id: string, stale = false): Promise<PrismMap | null> {
   const cached = await client.get(`prism:${stale ? "stale" : "map"}:${id}`);
   const result = mapSchema.safeParse(cached);
-  return result.success ? result.data : null;
+  return result.success ? prepareMap(result.data) : null;
 }
 export async function writeMap(client: Redis, id: string, map: PrismMap) {
   const pipeline = client.pipeline();

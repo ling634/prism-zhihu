@@ -1,10 +1,10 @@
-const CACHE = "prism-offline-spectrum-v4";
+const CACHE = "prism-offline-prism-fan-v10";
 const DEMOS = ["gap-year", "ai-programmers", "running-knees"];
 const PAGES = ["/", ...DEMOS.map(id => `/map/${id}`)];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(["/offline.html", "/icon.svg", "/prism-light.jpg", ...DEMOS.map(id => `/api/maps/${id}`)]);
+    await cache.addAll(["/offline.html", "/icon.svg", ...DEMOS.map(id => `/api/maps/${id}`)]);
     for (const page of PAGES) {
       try {
         const response = await fetch(page, { cache: "reload" });

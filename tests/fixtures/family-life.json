@@ -1,0 +1,388 @@
+{
+  "unassignedIds": [],
+  "overview": "已整理的内容涉及倾向支持、有条件成立、倾向反对。",
+  "camps": [
+    {
+      "id": "c1",
+      "label": "倾向支持",
+      "claim": "例如：该家庭远超普通家庭，属北京中产往上乃至前百分之五的舒适生活水平",
+      "sourceIds": [
+        "answer:2046279094912947792",
+        "answer:2046391078824236224",
+        "answer:2046524452251366743",
+        "answer:2046650676055483948",
+        "answer:2046683622695080609",
+        "answer:2046856579031553526",
+        "answer:2046869513589756345",
+        "answer:2046874629881454712",
+        "answer:2046875838226945655",
+        "answer:2046907920223413002",
+        "answer:2046909157421347471"
+      ],
+      "evidence": [
+        {
+          "text": "该家庭远超普通家庭，属北京中产往上乃至前百分之五的舒适生活水平",
+          "sourceIds": [
+            "answer:2046279094912947792"
+          ]
+        },
+        {
+          "text": "日常配置远高于普通人，属遥不可及的高配生活",
+          "sourceIds": [
+            "answer:2046391078824236224"
+          ]
+        },
+        {
+          "text": "按2004年收入与稿费推算，属隐形富裕家庭，非普通工薪",
+          "sourceIds": [
+            "answer:2046524452251366743"
+          ]
+        }
+      ],
+      "representativeIds": [
+        "answer:2046279094912947792",
+        "answer:2046391078824236224"
+      ]
+    },
+    {
+      "id": "c2",
+      "label": "有条件成立",
+      "claim": "例如：该剧表面讲普通人生活，实际主角一家并不普通，生活水平超出普通家庭。",
+      "sourceIds": [
+        "answer:2046830766953326060",
+        "answer:2046878046175621217"
+      ],
+      "evidence": [
+        {
+          "text": "该剧表面讲普通人生活，实际主角一家并不普通，生活水平超出普通家庭。",
+          "sourceIds": [
+            "answer:2046830766953326060"
+          ]
+        },
+        {
+          "text": "生活水平应按物质体验而非资产价值衡量；按衣食住行看该家庭很普通",
+          "sourceIds": [
+            "answer:2046878046175621217"
+          ]
+        }
+      ],
+      "representativeIds": [
+        "answer:2046830766953326060",
+        "answer:2046878046175621217"
+      ]
+    },
+    {
+      "id": "c3",
+      "label": "倾向反对",
+      "claim": "例如：用消毒湿纸巾细节说明剧中生活细节在当时远超普通家庭认知，主角家不普通。",
+      "sourceIds": [
+        "answer:2046836124962780003",
+        "answer:2046896321425061631",
+        "answer:2046923544215533461"
+      ],
+      "evidence": [
+        {
+          "text": "用消毒湿纸巾细节说明剧中生活细节在当时远超普通家庭认知，主角家不普通。",
+          "sourceIds": [
+            "answer:2046836124962780003"
+          ]
+        }
+      ],
+      "representativeIds": [
+        "answer:2046836124962780003"
+      ]
+    }
+  ],
+  "consensus": [],
+  "disagreements": [],
+  "nextQuestions": [],
+  "hasOpposition": true,
+  "version": 1,
+  "id": "f6b1dd81292d2af4d0bdc96d",
+  "question": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+  "questionKind": "debate",
+  "questionUrl": "https://www.zhihu.com/question/4298531159",
+  "analysisStatus": "partial",
+  "pendingCount": 0,
+  "groupingMode": "stance_rules",
+  "topic": "开放探索",
+  "generatedAt": "2026-12-06T10:38:26.405Z",
+  "sources": [
+    {
+      "id": "answer:2046279094912947792",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046279094912947792",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "把《家有儿女》里的生活水平放在今天的现实里，它也绝不是一个“普通家庭”能达到的生活水平，大概率是妥妥的北京中产还得往上，甚至是很多人无法企及的“生活天花板”。 我将从衣食住行等几个细节来分析： 房子谈生活水平先看住的怎么样，那就绕不开房子。 一家五口，剧中设定为北京海淀区西四环内的幸福小区（实际外景拍摄地为北京海淀区的“北京印象”小区），房子 四室两厅两卫，分别是主卧由夏东海和刘梅居住、儿童房刘星与…",
+      "via": "answers",
+      "stance": "support",
+      "claim": "该家庭远超普通家庭，属北京中产往上乃至前百分之五的舒适生活水平",
+      "condition": "以2004年北京城市家庭收入与消费为参照",
+      "evidenceType": "experience",
+      "quote": "把《家有儿女》里的生活水平放在今天的现实里，它也绝不是一个“普通家庭”能达到的生活水平，大概率是妥妥的北京中产还得往上，甚至是很多人无法企及的“生活天花板”。",
+      "quality": "substantive",
+      "qualityReason": "结合作者北京生活经验，从住房、饮食、收入等方面具体论证"
+    },
+    {
+      "id": "answer:2046391078824236224",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046391078824236224",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "夸张点说，现在回看《家有儿女》，观感堪比看何猷君《一站到底》被早鸟票、星冰乐这类寻常消费难住的名场面。刘梅一家平平无奇的日常，放在普通人视角里全是遥不可及的高配生活。 [图片] 房子是衡量家底的硬通货。剧集取景2004年北京西四环，夏家住四室两厅两卫、实测160平往上的商品房，小雪单独一间带独立书桌电脑，刘星小雨同住大卧室还能放下拳击沙袋、全套玩具，夏东海专属独立书房，主卧自带套内卫生间，开放式厨房在当年更是超前…",
+      "via": "answers",
+      "stance": "support",
+      "claim": "日常配置远高于普通人，属遥不可及的高配生活",
+      "condition": "以2004年北京商品房与消费水平为参照",
+      "evidenceType": "reasoning",
+      "quote": "刘梅一家平平无奇的日常，放在普通人视角里全是遥不可及的高配生活。",
+      "quality": "substantive",
+      "qualityReason": "以住房、面积、电脑等细节作对比论证"
+    },
+    {
+      "id": "answer:2046524452251366743",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046524452251366743",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "这问题我小时候没想过，前阵子重刷才发现，这家人哪里是普通家庭，这是2004年的隐形富裕家庭。 [图片] 直接算账。夏东海的设定是少儿节目编导，偶尔写稿子、做策划。剧中有一集他拿了一笔稿费，整整一万块。那是2004年，北京城镇居民年人均可支配收入才1.5万，他一笔稿费抵别人大半年收入。 刘梅呢，护士长，2004年北京护士月薪大概三千到四千，她能做到护士长，肯定不止这个数。两个人的月收入加在一起，保守估计一万出头，放到2004年…",
+      "via": "answers",
+      "stance": "support",
+      "claim": "按2004年收入与稿费推算，属隐形富裕家庭，非普通工薪",
+      "condition": "基于剧中稿费、护士长薪资与北京人均收入对比",
+      "evidenceType": "reasoning",
+      "quote": "那是2004年，北京城镇居民年人均可支配收入才1.5万，他一笔稿费抵别人大半年收入。",
+      "quality": "substantive",
+      "qualityReason": "引用具体收入数据并与当年北京人均可支配收入对比"
+    },
+    {
+      "id": "answer:2046650676055483948",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046650676055483948",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "放现在也至少是个A8家庭了，起码达到小红书的相亲门槛了。 这不夏东海后面因贪腐被抓了嘛 [图片] 单说这个房子，就是千万资产，三个孩子，小雪有独立房间，刘星夏雨一个房间，夏东海带个书房，四室两厅两卫，估算大约在208平，按现在七八万的房价，就是1600w左右的资产，单论这一条现在就已经把99.9%的人秒在脚下了。 [图片] [图片] [图片] 即使当年房价没飙这么猛，但也绝不是小数目，现在网上不好找当时的价格，04年北京印象大约是8300一平，海淀区平均房…",
+      "via": "answers",
+      "stance": "support",
+      "claim": "按现价房产估算为千万资产，至少A8级别，秒杀多数人",
+      "condition": "以当前北京房价折算剧中房产价值",
+      "evidenceType": "reasoning",
+      "quote": "这不夏东海后面因贪腐被抓了嘛 [图片] 单说这个房子，就是千万资产，三个孩子，小雪有独立房间，刘星夏雨一个房间，夏东海带个书房，四室两厅两卫，估算大约在208平，按现在七八万的房价，就是1600w左右的资产，单论这一条现在就已经把99.9%的人秒在脚下了。",
+      "quality": "substantive",
+      "qualityReason": "给出面积与单价估算，但含“贪腐”等剧情外戏谑内容"
+    },
+    {
+      "id": "answer:2046683622695080609",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046683622695080609",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "这么说吧，86年人，我家现在都打不到他家的水平，问了一下北京的同事，也说达不到，有个拆迁得了7套房的大哥说，他有那个经济实力，但是没有人家的消费观念。",
+      "via": "answers",
+      "stance": "support",
+      "claim": "连北京有房者都难达到其水平，差距在消费观念与经济实力",
+      "condition": "个人及同事、拆迁户的经验对照",
+      "evidenceType": "experience",
+      "quote": "这么说吧，86年人，我家现在都打不到他家的水平，问了一下北京的同事，也说达不到，有个拆迁得了7套房的大哥说，他有那个经济实力，但是没有人家的消费观念。",
+      "quality": "substantive",
+      "qualityReason": "亲历者对比，说明普通北京家庭难以企及"
+    },
+    {
+      "id": "answer:2046783885879535269",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046783885879535269",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "看一家的生活水平，我觉得老人的退休金水平最重要。 他们家老头退休金多少钱？",
+      "via": "answers",
+      "stance": "unclear",
+      "claim": "以老人退休金衡量家庭生活水平，但未给出具体结论",
+      "condition": "未知",
+      "evidenceType": "none",
+      "quote": "看一家的生活水平，我觉得老人的退休金水平最重要。",
+      "quality": "low_signal",
+      "qualityReason": "仅提出衡量角度与疑问，未展开论证或结论"
+    },
+    {
+      "id": "answer:2046830766953326060",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046830766953326060",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "现代电视剧，多少都有一定对外宣传作用，家有儿女一家当然也不例外。 以前看香港电视剧也不觉得，主角一家往往住着宽敞的公寓，后来才发现香港有劏房笼屋这种低端标配存在。 这大概只有周星驰这种专门描写底层小人物的，才会在作品中将其展示出来吧，比如《少林足球》里几位师兄的住宅。 回头看香港电视剧，很多人的住宅也是超纲了。 对比香港电视剧，再看家有儿女的安排就不奇怪了。他们表面上讲的是普通人生活，可实际上都不是…",
+      "via": "answers",
+      "stance": "conditional",
+      "claim": "该剧表面讲普通人生活，实际主角一家并不普通，生活水平超出普通家庭。",
+      "condition": "作为对电视剧呈现方式的判断，适用于将影视设定与现实对照的讨论",
+      "evidenceType": "reasoning",
+      "quote": "他们表面上讲的是普通人生活，可实际上都不是…",
+      "quality": "substantive",
+      "qualityReason": "指出剧集设定与现实存在落差，属于对题目立场的概括性判断"
+    },
+    {
+      "id": "answer:2046836124962780003",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046836124962780003",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "小雪第一回见刘星和小雨，刘梅说洗洗手吃饭，小雪说不用了，她习惯用消毒湿纸巾。 当年看这个电视剧的时候我们都不知道什么是消毒湿纸巾。想都想象不出来那玩意是啥。 那会儿我们擦屁股还用玉米的壳叶呢，连卫生纸都不知道。",
+      "via": "answers",
+      "stance": "oppose",
+      "claim": "用消毒湿纸巾细节说明剧中生活细节在当时远超普通家庭认知，主角家不普通。",
+      "condition": "适用于以20年前普通家庭消费认知为参照",
+      "evidenceType": "experience",
+      "quote": "当年看这个电视剧的时候我们都不知道什么是消毒湿纸巾。",
+      "quality": "substantive",
+      "qualityReason": "以个人时代经历指出剧中细节超出当时普遍认知，支撑性明确"
+    },
+    {
+      "id": "answer:2046840986739988158",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046840986739988158",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "…说实话再不看这个话题之前。 我以为我们家和家有儿女家唯一的区别就是房间大小。 很感谢我父亲以一个厨师的生活能把我养的那么好。 真的，我感觉我们家餐桌比主角家强多了。 让我这个战争祭司从来不缺吃的喝的。 想一想后来参军身体能适应那么快。和我爸从小打好的营养基础有很大的关系。",
+      "via": "answers",
+      "stance": "unclear",
+      "claim": "答主认为自家与主角家仅房间大小不同，餐桌甚至更好，暗示差距不大。",
+      "condition": "仅适用于该答主自身家庭经历，不能代表普遍水平",
+      "evidenceType": "experience",
+      "quote": "真的，我感觉我们家餐桌比主角家强多了。",
+      "quality": "low_signal",
+      "qualityReason": "个人感受为主，未就整体社会水平作出可推广判断"
+    },
+    {
+      "id": "answer:2046856579031553526",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046856579031553526",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "这么说吧，现如今20多年过去了，95％以上的“城镇”家庭，还没有达到剧中20多年前的水平。",
+      "via": "answers",
+      "stance": "support",
+      "claim": "至今95%以上城镇家庭仍未达到剧中20多年前的水平，主角家水平偏高。",
+      "condition": "以城镇家庭为比较范围，且以剧集播出时生活条件为基准",
+      "evidenceType": "reasoning",
+      "quote": "这么说吧，现如今20多年过去了，95％以上的“城镇”家庭，还没有达到剧中20多年前的水平。",
+      "quality": "substantive",
+      "qualityReason": "给出明确比例判断，直接支撑主角家生活水平偏高的主张"
+    },
+    {
+      "id": "answer:2046869513589756345",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046869513589756345",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "这么跟你说吧，我小的时候看家有儿女，一直对他们的早餐很感兴趣，那个方方正正的薄片究竟是什么？看起来很好吃的样子，应该很甜。 20年过去了，后来我上了大学，见识到外面的世界，我才知道那东西叫切片面包。 我吃切片面包的时候，不知道为什么，总感觉软软糯糯的，有点粘牙，甚至时不时透出一点苦涩。😂 看大家的疑问，答主是86年人，我记得小时候吃个苹果都是很奢侈的一件事。",
+      "via": "answers",
+      "stance": "support",
+      "claim": "小时候不认识剧中切片面包，说明主角家饮食条件高于当时普通家庭。",
+      "condition": "适用于以20年前普通家庭日常饮食为参照",
+      "evidenceType": "experience",
+      "quote": "20年过去了，后来我上了大学，见识到外面的世界，我才知道那东西叫切片面包。",
+      "quality": "substantive",
+      "qualityReason": "以个人成长经历对比剧中饮食细节，具体支撑差距判断"
+    },
+    {
+      "id": "answer:2046874629881454712",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046874629881454712",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "05年开播，我06年到北京，工资3000，双休且交五险一金。 现在是2026年，过去20年了，我在西安，失业跑外卖还房贷，大多数民企的工资标准还是3000，无双休且交五险一金。",
+      "via": "answers",
+      "stance": "support",
+      "claim": "06年北京工资3000，如今民企工资仍3000，反衬剧中家庭生活水平偏高。",
+      "condition": "以工资与生活成本变化作参照，适用于讨论剧中水平相对当下普通收入",
+      "evidenceType": "experience",
+      "quote": "现在是2026年，过去20年了，我在西安，失业跑外卖还房贷，大多数民企的工资标准还是3000，无双休且交五险一金。",
+      "quality": "substantive",
+      "qualityReason": "用收入对比说明普通家庭现状，间接支撑主角家水平偏高"
+    },
+    {
+      "id": "answer:2046875838226945655",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046875838226945655",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "二十多年了，我觉得现在北京主城区的土著至少50％都达不到当年他们家的条件——不管是工作还是消费能力。",
+      "via": "answers",
+      "stance": "support",
+      "claim": "该家庭条件高于当前北京主城区多数土著，属较高水平",
+      "condition": "以现在北京主城区土著的工作与消费能力为参照",
+      "evidenceType": "experience",
+      "quote": "二十多年了，我觉得现在北京主城区的土著至少50％都达不到当年他们家的条件——不管是工作还是消费能力。",
+      "quality": "substantive",
+      "qualityReason": "基于个人观察给出明确比较判断，虽为主观体验但有具体参照群体"
+    },
+    {
+      "id": "answer:2046878046175621217",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046878046175621217",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "就很普通。 举一个很简单的例子： 你在老家和父母住在150平的房子里，房价4000，房子价值60万。人均住房价值20万。 现在你去了北京，一个人住在地下室里，但这个地下室本身价值60万。人均住房价值60万。 你的生活水平提高了还是降低了？显然是降低了吧。所以生活水平不是钱，而是物质体验。 家有儿女中的衣食住行，没有什么特别的，住在一栋楼里，有独立的房间，出行有辆车，衣着普通，吃饭普通。 家有儿女为什么当年比较火？就…",
+      "via": "answers",
+      "stance": "conditional",
+      "claim": "生活水平应按物质体验而非资产价值衡量；按衣食住行看该家庭很普通",
+      "condition": "以物质体验为衡量标准，而非房产市值",
+      "evidenceType": "reasoning",
+      "quote": "所以生活水平不是钱，而是物质体验。",
+      "quality": "substantive",
+      "qualityReason": "用住房案例说明衡量标准，再据此判断剧中生活普通，属有逻辑的论证"
+    },
+    {
+      "id": "answer:2046896321425061631",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046896321425061631",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "有个家产过亿的官员，晚饭吃的是炸酱面，生活条件不如刘星。 这个官员叫赵德汉， 出自最近十年最好的电视剧之一的人民的名义",
+      "via": "answers",
+      "stance": "oppose",
+      "claim": "以剧中人物生活细节类比，认为其生活条件并不高",
+      "condition": "以电视剧虚构人物作对比时",
+      "evidenceType": "reasoning",
+      "quote": "有个家产过亿的官员，晚饭吃的是炸酱面，生活条件不如刘星。",
+      "quality": "low_signal",
+      "qualityReason": "用虚构角色比较，类比牵强，难以支撑现实生活水平判断"
+    },
+    {
+      "id": "answer:2046907920223413002",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046907920223413002",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "人家是北京的中产，就是北京中产的正常水平。 夏东海是报社的编辑，刘梅是医院护士长。 你可以去算一下北京报社的编辑和首都医院的护士长一年多少钱？ 我认识的京师人评价，有这个收入的不算多，但在京师也不算少。 [图片] [图片] 一些人吵着说夏东海刘梅是多高的富。 但就是不愿承认大城市的中产和小城市的普通人的差距比小城市的普通人和小城市的富人差距更大。 或者说更不愿意承认自己的父母不舍得把钱投在自己身上。 我老娘是国税的，老爹…",
+      "via": "answers",
+      "stance": "support",
+      "claim": "该家庭是北京中产正常水平，收入在大城市不算多也不算少",
+      "condition": "以北京报社编辑与医院护士长的收入为参照",
+      "evidenceType": "reasoning",
+      "quote": "人家是北京的中产，就是北京中产的正常水平。",
+      "quality": "substantive",
+      "qualityReason": "结合职业收入作中产定位，并指出大城市与小城市差距，论证较具体"
+    },
+    {
+      "id": "answer:2046909157421347471",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046909157421347471",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "一线城市的两夫妻可以体体面面养三个娃。这就是实力。",
+      "via": "answers",
+      "stance": "support",
+      "claim": "该家庭有在一线城市体面养育三个孩子的经济实力",
+      "condition": "以一线城市养育三个孩子为标准",
+      "evidenceType": "reasoning",
+      "quote": "一线城市的两夫妻可以体体面面养三个娃。",
+      "quality": "substantive",
+      "qualityReason": "以一线城市多子女养育成本作为判断依据，简洁但有支撑"
+    },
+    {
+      "id": "answer:2046923544215533461",
+      "url": "https://www.zhihu.com/question/4298531159/answer/2046923544215533461",
+      "questionUrl": "https://www.zhihu.com/question/4298531159",
+      "questionTitle": "《家有儿女》主角一家的生活水平在中国社会算什么水平？",
+      "summary": "都在讨论他们家房子多大，收入多高… 其实这家在中国社会属于做梦臆造的水平… 分别带着孩子的重组婚姻家庭， 在中国是地狱级难度的婚姻模式…",
+      "via": "answers",
+      "stance": "oppose",
+      "claim": "这种重组家庭生活状态在中国属臆造，现实难度极高",
+      "condition": "以现实重组婚姻家庭的普遍处境为参照",
+      "evidenceType": "reasoning",
+      "quote": "都在讨论他们家房子多大，收入多高… 其实这家在中国社会属于做梦臆造的水平… 分别带着孩子的重组婚姻家庭， 在中国是地狱级难度的婚姻模式…",
+      "quality": "low_signal",
+      "qualityReason": "聚焦婚姻模式难度而非生活水平，与题目关联较弱"
+    }
+  ],
+  "queries": [
+    "https://www.zhihu.com/question/4298531159"
+  ],
+  "samplingNote": "基于本次取得的公开摘要片段。当前仅按已完成的逐条抽取归组；尚未整理的摘要保留可读，不计入占比。",
+  "model": "zhida-fast-1p5",
+  "promptVersion": "prism-2026-12-05-v3"
+}

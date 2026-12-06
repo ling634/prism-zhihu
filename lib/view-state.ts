@@ -3,9 +3,9 @@ import { metrics } from "./metrics";
 
 export type ViewState = {
   view: "map" | "explore"; camp: string; time: "all" | "year" | "older" | "unknown";
-  evidence: string; evidenceOnly: boolean; clean: boolean; expanded: string;
+  evidence: string; evidenceOnly: boolean; clean: boolean; expanded: string; room: string;
 };
-export const DEFAULT_VIEW: ViewState = { view: "map", camp: "all", time: "all", evidence: "all", evidenceOnly: false, clean: true, expanded: "" };
+export const DEFAULT_VIEW: ViewState = { view: "map", camp: "all", time: "all", evidence: "all", evidenceOnly: false, clean: true, expanded: "", room: "" };
 export function readView(search: string, campIds: string[] = []): ViewState {
   const q = new URLSearchParams(search);
   const camp = q.get("camp") || "all", expanded = q.get("expanded") || "";
@@ -14,7 +14,7 @@ export function readView(search: string, campIds: string[] = []): ViewState {
     camp: campIds.includes(camp) ? camp : "all", expanded: campIds.includes(expanded) ? expanded : "",
     time: time === "year" || time === "older" || time === "unknown" ? time : "all",
     evidence: ["experience", "research", "policy", "reasoning", "none"].includes(q.get("evidence") || "") ? q.get("evidence")! : "all",
-    evidenceOnly: q.get("evidenceOnly") === "1", clean: q.get("clean") !== "0" };
+    evidenceOnly: q.get("evidenceOnly") === "1", clean: q.get("clean") !== "0", room: campIds.includes(q.get("room") || "") ? q.get("room")! : "" };
 }
 export function viewQuery(state: ViewState) {
   const q = new URLSearchParams({ view: state.view });
@@ -24,12 +24,28 @@ export function viewQuery(state: ViewState) {
   if (state.evidenceOnly) q.set("evidenceOnly", "1");
   if (!state.clean) q.set("clean", "0");
   if (state.expanded) q.set("expanded", state.expanded);
+  if (state.room) q.set("room", state.room);
   return q.toString();
+}
+
+// All sectors share an origin and radius, so angle and visible area have the
+// same ratio as the unrounded counts. Labels use rounded percentages separately.
+export function spectrumSectors(counts: number[]) {
+  const total = counts.reduce((sum, count) => sum + count, 0);
+  let cursor = 154;
+  return counts.map(count => {
+    const angle = total ? 128 * count / total : 0;
+    const start = cursor, end = cursor - angle;
+    cursor = end;
+    const point = (degrees: number, radius: number) => ({ x: 350 + radius * Math.cos(degrees * Math.PI / 180), y: 195 + radius * Math.sin(degrees * Math.PI / 180) });
+    const a = point(start, 270), b = point(end, 270), label = point((start + end) / 2, 206);
+    return { angle, start, end, label, path: count > 0 ? `M350 195 L${a.x} ${a.y} A270 270 0 0 0 ${b.x} ${b.y} Z` : "" };
+  });
 }
 // Camp selection is a focus, deliberately excluded from the statistical universe.
 export function sampleView(map: PrismMap, state: ViewState = DEFAULT_VIEW) {
   const cutoff = new Date(map.generatedAt).getTime() / 1000 - 365 * 86400;
-  const sources = map.sources.filter(s => (!state.clean || s.quality === "substantive") &&
+  const sources = map.sources.filter(s => (!state.clean || s.quality === "substantive" || s.quality === "unreviewed") &&
     (!state.evidenceOnly || s.evidenceType !== "none") && (state.evidence === "all" || state.evidence === s.evidenceType) &&
     (state.time === "all" || state.time === "unknown" && !s.editedAt || state.time === "year" && !!s.editedAt && s.editedAt >= cutoff || state.time === "older" && !!s.editedAt && s.editedAt < cutoff));
   const stats = metrics(sources, map.camps, map.hasOpposition);

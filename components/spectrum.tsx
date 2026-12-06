@@ -1,57 +1,50 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
+import { useId, type KeyboardEvent } from "react";
+import { ArrowUpRight } from "lucide-react";
 import type { Camp, PrismMap } from "@/lib/types";
-import { percentageShares, spectrumGeometry, type sampleView } from "@/lib/view-state";
+import { questionKindOf, questionPresentation } from "@/lib/question";
+import { percentageShares, spectrumSectors, type sampleView } from "@/lib/view-state";
+import { GroupPreview } from "./group-preview";
 
 type Sample = ReturnType<typeof sampleView>;
-export function Spectrum({ map, sample, focus, onSelect, onConsensus }: {
-  map: PrismMap; sample: Sample; focus: string; onSelect: (camp: Camp) => void; onConsensus: (index: number) => void;
+export function Spectrum({ map, sample, focus, onSelect, onEnter, onConsensus, onDismiss }: {
+  map: PrismMap; sample: Sample; focus: string; onSelect: (camp: Camp) => void; onEnter: (camp: Camp) => void; onConsensus: () => void; onDismiss: () => void;
 }) {
-  const shares = percentageShares(map.camps.map(c => sample.counts.get(c.id) ?? 0));
-  function pointsFor(mobile: boolean) { return sample.active.map((camp, i) => {
-    const sources = sample.sources.filter(s => camp.sourceIds.includes(s.id) && s.stance !== "unclear");
-    const support = sources.filter(s => s.stance === "support").length;
-    const oppose = sources.filter(s => s.stance === "oppose").length;
-    const position = sources.length ? (support - oppose) / sources.length : 0;
-    // Positions are a semantic barycentre, never embeddings or measured distance.
-    return { camp, sources, support, oppose, conditional: sources.length - support - oppose,
-      ...spectrumGeometry(i, sample.active.length, position, sources.length / Math.max(1, sample.stats.counted), mobile),
-      color: map.camps.indexOf(camp) % 4, share: shares[map.camps.indexOf(camp)] };
-  });
-  }
-  const activate = (event: KeyboardEvent<SVGGElement | SVGPathElement>, fn: () => void) => {
-    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); fn(); }
+  const gradientId = useId().replaceAll(":", "");
+  const kind = questionKindOf(map), method = kind === "method", debate = kind === "debate", labels = questionPresentation(kind);
+  const shares = percentageShares(map.camps.map(camp => sample.counts.get(camp.id) ?? 0));
+  const groups = sample.active.map(camp => {
+    const sources = sample.sources.filter(source => camp.sourceIds.includes(source.id) && source.stance !== "unclear");
+    const position = sources.reduce((sum, source) => sum + (source.stance === "support" ? 1 : source.stance === "oppose" ? -1 : 0), 0) / Math.max(1, sources.length);
+    const index = map.camps.indexOf(camp);
+    return { camp, position, index, count: sources.length, share: shares[index] };
+  }).sort((a, b) => debate ? b.position - a.position || a.index - b.index : a.index - b.index);
+  const sectors = spectrumSectors(groups.map(group => group.count));
+  const selected = groups.find(group => group.camp.id === focus);
+  const activate = (event: KeyboardEvent<SVGPathElement>, camp: Camp) => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(camp); }
   };
-  const points = pointsFor(false);
-  function drawing(mobile: boolean) {
-    const points = pointsFor(mobile);
-    const chartHeight = mobile ? 650 : 140 + Math.max(1, points.length) * 130;
-  const connections = sample.consensus.flatMap((item, index) => {
-    const members = points.filter(p => item.sourceIds.some(id => p.camp.sourceIds.includes(id)));
-    return members.slice(1).map(point => ({ a: members[0], b: point, index }));
-  });
-    return <svg className={`spectrum ${mobile ? "spectrum-mobile" : "spectrum-desktop"}`} viewBox={mobile ? "0 0 340 650" : `0 0 700 ${chartHeight}`} role="group" aria-label="阵营语义位置与共识连线">
-      <defs><linearGradient id={`spectrum-axis-${mobile ? "mobile" : "desktop"}`} gradientUnits="userSpaceOnUse" x1={mobile ? 30 : 145} y1={mobile ? 100 : 45} x2={mobile ? 30 : 555} y2={mobile ? 550 : 45}><stop stopColor="#3568db"/><stop offset=".5" stopColor="#878ba3"/><stop offset="1" stopColor="#ba562e"/></linearGradient></defs>
-      {mobile ? <><path className="axis-line" stroke={`url(#spectrum-axis-${mobile ? "mobile" : "desktop"})`} d="M30 100V550"/><text className="axis-label" x="16" y="70">倾向反对</text><text className="axis-label" x="16" y="325" transform="rotate(-90 16 325)">有条件成立</text><text className="axis-label" x="16" y="591">倾向支持</text></> : <>
-        <path className="axis-line" stroke={`url(#spectrum-axis-${mobile ? "mobile" : "desktop"})`} d="M145 45H555"/><path className="guide" d={`M145 65V${chartHeight-30}M350 65V${chartHeight-30}M555 65V${chartHeight-30}`}/>
-        <text className="axis-label" x="145" y="25" textAnchor="middle">倾向反对</text><text className="axis-label" x="350" y="25" textAnchor="middle">有条件成立</text><text className="axis-label" x="555" y="25" textAnchor="middle">倾向支持</text>
-      </>}
-      {connections.map(({ a, b, index }, i) => <path key={`${index}-${i}`} className="consensus-edge" d={`M${a.x} ${a.y} Q${mobile ? 292 : 665} ${(a.y + b.y) / 2} ${b.x} ${b.y}`} fill="none" role="button" tabIndex={0} aria-label={`查看共识：${sample.consensus[index].text}`} onClick={() => onConsensus(index)} onKeyDown={e => activate(e, () => onConsensus(index))}><title>{sample.consensus[index].text}</title></path>)}
-      {points.map(p => <g key={p.camp.id} className={`spectrum-node color-${p.color} ${focus !== "all" && focus !== p.camp.id ? "unfocused" : ""} ${focus === p.camp.id ? "selected" : ""}`} role="button" tabIndex={0} aria-label={`${p.camp.label}，${p.sources.length}/${sample.stats.counted} 条，${p.share}%`} aria-pressed={focus === p.camp.id} onClick={() => onSelect(p.camp)} onKeyDown={e => activate(e, () => onSelect(p.camp))}>
-        <circle className="node-hit" cx={p.x} cy={p.y} r={Math.max(30, p.radius + 8)}/><circle className="node-halo" cx={p.x} cy={p.y} r={p.radius + 7}/><circle className="node-disc" cx={p.x} cy={p.y} r={p.radius}/>
-        <text className={`node-value ${p.radius<16?"small-node":""}`} x={p.x} y={p.radius<16?p.y-p.radius-9:p.y+6} textAnchor="middle">{p.share}%</text>
-        <text className="node-index" x={mobile ? p.x : 30} y={mobile ? p.y + p.radius + 27 : p.y - 5} textAnchor={mobile ? "middle" : "start"}>{String(p.color + 1).padStart(2, "0")} · {p.sources.length}/{sample.stats.counted}</text>
-        {!mobile && <text className="node-name" x={p.x>350?p.x-p.radius-15:p.x+p.radius+15} y={p.y-4} textAnchor={p.x>350?"end":"start"}><tspan x={p.x>350?p.x-p.radius-15:p.x+p.radius+15}>{p.camp.label.slice(0,14)}</tspan>{p.camp.label.length>14&&<tspan x={p.x>350?p.x-p.radius-15:p.x+p.radius+15} dy="16">{p.camp.label.slice(14)}</tspan>}</text>}
-      </g>)}
-    </svg>;
-  }
-  return <section className="spectrum-panel" aria-label="立场光谱">
-    <div className="panel-heading"><span className="instrument-label">立场光谱</span><span className="subtle">节点面积 = 摘要占比</span></div>
-    <p className="spectrum-proposition">针对命题：{map.question}</p>
-    {drawing(false)}{drawing(true)}
-    <p className="map-caption">语义示意，非测量距离。位置来自摘要立场；非立场方向仅为避让。虚线连接有来源支持的共识。</p>
-    <div className="spectrum-key">{points.map(p => <button key={p.camp.id} className={`legend-item color-${p.color}`} onClick={() => onSelect(p.camp)} aria-pressed={focus === p.camp.id}><span className="legend-dot"/><span><b>{p.color + 1}. {p.camp.label}</b><small>{p.oppose} 反对 · {p.conditional} 有条件 · {p.support} 支持</small></span><strong>{p.sources.length}/{sample.stats.counted}</strong></button>)}</div>
-    {!points.length && <p className="empty-inline">当前条件下没有可归组摘要。请放宽筛选。</p>}
+  return <section className="spectrum-panel" aria-label={labels.chartTitle}>
+    <div className="panel-heading"><h2>{labels.chartTitle}</h2><span className="subtle">{sample.stats.counted} 条摘要 · {groups.length} 种{method ? "路径" : "看法"}</span></div>
+    <div className="spectrum-figure"><svg className="spectrum spectrum-fan" viewBox="0 0 700 505" fill="none" role="group" aria-label={`点击色带预览不同${labels.groupNoun}`}>
+      <defs>
+        <linearGradient id={`${gradientId}-glass`} x1="285" y1="82" x2="400" y2="205" gradientUnits="userSpaceOnUse"><stop stopColor="#fff"/><stop offset=".48" stopColor="#e0e7f1" stopOpacity=".6"/><stop offset="1" stopColor="#a9bbd2" stopOpacity=".5"/></linearGradient>
+        <filter id={`${gradientId}-glow`}><feGaussianBlur stdDeviation="4"/></filter>
+        {groups.map((group, i) => <linearGradient key={group.camp.id} className={`color-${group.index % 6}`} style={{color:"var(--camp)"}} id={`${gradientId}-${group.camp.id}`} x1="350" y1="195" x2={sectors[i].label.x} y2="465" gradientUnits="userSpaceOnUse"><stop stopColor="currentColor" stopOpacity=".12"/><stop offset=".6" stopColor="currentColor" stopOpacity=".72"/><stop offset="1" stopColor="currentColor" stopOpacity=".2"/></linearGradient>)}
+      </defs>
+      <g className="fan-incident"><path d="M350 -15V165" stroke="#cbd8ec" strokeWidth="12" filter={`url(#${gradientId}-glow)`}/><path d="M350 -15V165" stroke="#a1b3cd" strokeWidth="1.5"/></g>
+      <g className="fan-glass"><path d="M350 82 418 192H282Z" fill={`url(#${gradientId}-glass)`} stroke="#7389a8" strokeWidth="1.2"/><path d="M350 82 379 181 418 192M379 181 282 192M350 163V195" stroke="white" strokeWidth="1.5"/></g>
+      <g className="fan-bands">{groups.map((group, index) => <g key={group.camp.id} className={`fan-group color-${group.index % 6} ${focus === group.camp.id ? "selected" : focus !== "all" ? "unfocused" : ""}`}>
+        <path className="spectrum-node" d={sectors[index].path} fill={`url(#${gradientId}-${group.camp.id})`} role="button" tabIndex={0} aria-label={`${group.camp.label}，${group.share}%，${group.count} 条摘要`} aria-pressed={focus === group.camp.id} onClick={() => onSelect(group.camp)} onKeyDown={event => activate(event, group.camp)}><title>{`${group.camp.label} · ${group.share}%`}</title></path>
+      </g>)}</g>
+      <circle cx="350" cy="194" r="4" fill="white"/>
+    </svg>{groups.map((group,index) => group.share >= 9 && <span key={group.camp.id} className="fan-value" aria-hidden="true" style={{left:`${sectors[index].label.x / 7}%`,top:`${sectors[index].label.y / 5.05}%`}}>{group.share}%</span>)}</div>
+    {debate && map.hasOpposition && <div className="spectrum-axis"><span>倾向支持</span><span>倾向反对</span></div>}
+    {method && <div className="spectrum-axis is-method">不同路径，各有条件</div>}
+    <div className="spectrum-key">{groups.map(group => <button key={group.camp.id} className={`legend-item color-${group.index % 6}`} onClick={() => onSelect(group.camp)} aria-pressed={focus === group.camp.id}><span className="legend-dot"/><span><b>{group.camp.label}</b></span><strong>{group.share}%</strong></button>)}</div>
+    <GroupPreview selected={selected} kind={kind} onEnter={onEnter} onDismiss={onDismiss}/>
+    <div className="spectrum-footnote"><span>面积按本次归类的摘要计算</span>{sample.consensus.length > 0 && <button className="text-button" onClick={onConsensus}>{method ? "共同准备" : "他们也有交集"}<ArrowUpRight size={13}/></button>}</div>
+    {!groups.length && <p className="empty-inline">当前筛选没有可归类摘要，请放宽条件。</p>}
   </section>;
 }

@@ -3,6 +3,7 @@ import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/500.css";
 import "@fontsource/ibm-plex-sans/600.css";
 import "./globals.css";
+import "./reading-system.css";
 
 export const metadata: Metadata = {
   title: "棱镜 Prism · 一个问题的不同切面",
